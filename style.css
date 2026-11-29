@@ -17,3 +17,12 @@
 :root{--bg:#f7f7f7;--ink:#393530;--muted:#666058;--line:#e3ded9;--blue:#666058;--soft:#f2e3df;--rose:#d79d8f}header h1{color:var(--blue)}button.primary{background:#666058;color:white}.day.selected{border-color:#9c6254;background:var(--soft)}nav button.current{color:var(--blue);box-shadow:inset 0 3px #d79d8f}.utcClock{background:var(--soft);color:var(--ink)}button,a,summary,label,.day{touch-action:manipulation}input,select,textarea{font-size:16px!important;touch-action:manipulation}#toast{background:#666058}.setupRow{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.setupRow button{margin-top:5px} [hidden]{display:none!important}
 @media(prefers-color-scheme:dark){:root{--bg:#211f1d;--card:#302c29;--ink:#f7f3ee;--muted:#c5bcb4;--line:#514943;--blue:#e7b5a9;--soft:#483834}button.primary{background:#d79d8f;color:#30251f}}
 [hidden]{display:none!important} #peerList,#pastNames{max-height:45vh;overflow:auto} .tankRow>label{flex:1;min-width:0} #loIn.active,#loOut.active{background:#d79d8f;color:#29231f} details>summary{cursor:pointer}
+
+/* v0.14: compact button spacing and native date input containment */
+.ruleButtons{gap:8px}.ruleButtons button{padding:8px 11px;min-height:44px;max-width:100%}
+#flightform,#legs,#legs section,#legs label,#legs .grid2,#legs .grid3{min-width:0;max-width:100%}
+#flightform input,#flightform select,#flightform textarea{box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-inline:0}
+#flightform input[type=date],#flightform input[type=datetime-local]{display:block;-webkit-appearance:none;appearance:none;min-height:48px;text-align:left}
+#flightform input::-webkit-date-and-time-value{min-width:0;text-align:left}
+#flightform input::-webkit-datetime-edit{padding:0;min-width:0}
+.dailyGroup{padding:12px 0;border-bottom:1px solid var(--line)}.dailyNames{margin-top:7px;overflow-wrap:anywhere;line-height:1.55}

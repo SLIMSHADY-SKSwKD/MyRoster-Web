@@ -62,5 +62,18 @@ function clearMonth(s,month,includeColleagues=false){
  if(s.training){next.training={...s.training};for(const d of plan.trainingDays)delete next.training[d];}
  return {next,plan};
 }
-const api={own,defaults,fresh,kind,validDay,dayNum,dateKey,addDay,today,norm,minute,clock,dur,shift,trainingEntry,trainingEntries,trainingTitle,validTraining,validTrainingDay,trainingMinutes,trainingOverlap,makeTraining,isFlight,effectiveShift,spans,issues,assess,report,period,fuel,instant,label,block,flightLegs,flightAnchor,flightStats,applyFlightRoster,noteOn,conflict,parseTable,planMonthClear,clearMonth};if(typeof module!=='undefined')module.exports=api;else root.MR=api;
+// Read-only daily overview; never changes the original roster or leave totals.
+function dailyPeople(s,d){
+ const groups=new Map();
+ for(const [name,roster] of Object.entries(s.people)){
+  const code=roster[d],sh=shift(s,code,d),k=kind(s,code,d);
+  const type=!code?'missing':k==='training'?'training':(['off','leave'].includes(k)||['X','OFF','OD','AL','V','FL','HL','PL','PT','SL','IA','OL','CO','ML','TFF'].includes(code))?'off':k==='flight'?'flight':'work';
+  const key=type==='work'||type==='flight'?type+':'+code:type;
+  if(!groups.has(key))groups.set(key,{type,code:type==='work'||type==='flight'?code:null,start:sh?.start??Infinity,names:[]});
+  groups.get(key).names.push(name);
+ }
+ const rank={work:0,flight:1,training:2,off:3,missing:4};
+ return [...groups.values()].sort((a,b)=>rank[a.type]-rank[b.type]||(a.start-b.start)||String(a.code).localeCompare(String(b.code)));
+}
+const api={dailyPeople,own,defaults,fresh,kind,validDay,dayNum,dateKey,addDay,today,norm,minute,clock,dur,shift,trainingEntry,trainingEntries,trainingTitle,validTraining,validTrainingDay,trainingMinutes,trainingOverlap,makeTraining,isFlight,effectiveShift,spans,issues,assess,report,period,fuel,instant,label,block,flightLegs,flightAnchor,flightStats,applyFlightRoster,noteOn,conflict,parseTable,planMonthClear,clearMonth};if(typeof module!=='undefined')module.exports=api;else root.MR=api;
 })(globalThis);
