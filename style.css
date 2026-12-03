@@ -26,3 +26,12 @@
 #flightform input::-webkit-date-and-time-value{min-width:0;text-align:left}
 #flightform input::-webkit-datetime-edit{padding:0;min-width:0}
 .dailyGroup{padding:12px 0;border-bottom:1px solid var(--line)}.dailyNames{margin-top:7px;overflow-wrap:anywhere;line-height:1.55}
+
+/* v0.15: responsive form and code controls */
+main section,main form,dialog form,label,.grid2>*,.grid3>*{min-width:0;max-width:100%}
+input:not([type=checkbox]):not([type=radio]),select,textarea{box-sizing:border-box;max-width:100%;min-width:0;margin-inline:0}
+input[type=date],input[type=datetime-local],input[type=time]{display:block;-webkit-appearance:none;appearance:none;text-align:left;min-height:44px}
+input::-webkit-date-and-time-value{text-align:left;min-width:0}input::-webkit-datetime-edit{padding:0;min-width:0}
+.codeToolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.codeToolbar button:last-child{grid-column:1/-1}.codeToolbar button{padding:8px;white-space:normal;overflow-wrap:anywhere}
+.codeLine{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.codeInfo{min-width:0;overflow-wrap:anywhere}.codeInfo>span:not(.tag){display:block;font-size:13px;margin-top:4px}.codeActions{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:5px}.codeActions button{padding:6px;min-width:44px;white-space:nowrap}.trainingTime{min-width:0;margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:5px 10px}.trainingTime legend{font-size:13px;color:var(--muted)}.trainingTime label{margin:4px 0}.deferWarning{display:block;color:var(--danger);font-size:12px;font-weight:750;margin-top:4px}#fsLib{max-height:45vh;overflow:auto}#fsLib label{min-height:44px;overflow-wrap:anywhere}#fsLib input{flex:none}
+@media(max-width:350px){.codeLine{grid-template-columns:minmax(0,1fr)}.codeActions{max-width:100%}}
